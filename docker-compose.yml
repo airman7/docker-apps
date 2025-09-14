@@ -1,0 +1,32 @@
+services:
+  db:
+    build:
+      context: ./database/
+      dockerfile: Dockerfile
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: doomsday
+      MYSQL_DATABASE: lookfreelanzers
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  web:
+    build:
+      context: ./lookfreelanzers/
+      dockerfile: Dockerfile
+    container_name: lookfreelanzers
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: lookfreelanzers
+      DB_USER: root
+      DB_PASS: doomsday
+    depends_on:
+      - db
+
+volumes:
+  db_data:
